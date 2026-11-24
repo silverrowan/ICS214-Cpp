@@ -61,11 +61,10 @@ public:
                     boardStr << (*item).toString() << " ";
                 }
                 else {
-                    boardStr << ".  ";
+                    boardStr << ". ";
                 }
-
-
             }
+            boardStr << "\n";
         }
         //close x loop
         boardStr << "\n";
