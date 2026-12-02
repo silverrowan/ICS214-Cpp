@@ -23,13 +23,15 @@ int main() {
 	MyVector test4 = MyVector(5);
 	std::cout << test4;
 
-
-
 	MyVector test5{ 1.2,2.0,3.0 };
 	std::cout << test5;
 
-	//MyVector xyz = test1;
-	//std::count << xyz;
+	MyVector xyz = test5;
+	MyVector abc( test1 );
+	MyVector def{ test4 };
+	test4.set(2, 5000.9);
+	std::cout << xyz << "\n" << abc << "\n" << def << "\n";
+
 
 	return 0;
 }
