@@ -32,6 +32,10 @@ int main() {
 	test4.set(2, 5000.9);
 	std::cout << xyz << "\n" << abc << "\n" << def << "\n";
 
+	//MyVector v1{ 1.5, 2.5 };
+	//MyVector v2{};
+	//v2 = v1;
+	
 
 	return 0;
 }
