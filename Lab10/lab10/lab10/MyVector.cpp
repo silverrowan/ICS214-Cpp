@@ -1,6 +1,6 @@
 #include "MyVector.h"
 
-MyVector::MyVector(const int size = 0) {
+MyVector::MyVector(const int size) {
 	if (size < 0) { throw std::length_error("Size cannot be negative"); }
 	if (size == 0) { pItems = nullptr; }
 	else {
@@ -43,9 +43,8 @@ MyVector::MyVector(const std::initializer_list<double>& list) : MyVector(static_
 	}
 }
 
-MyVector::MyVector(const MyVector& copy) {
-
-	m_size = copy.m_size;
+MyVector::MyVector(const MyVector& original) {
+	m_size = original.m_size;
 
 	if (m_size <= 0) {
 		pItems = nullptr;
@@ -53,9 +52,38 @@ MyVector::MyVector(const MyVector& copy) {
 
 	pItems = new double[m_size];
 	for (int i = 0; i < m_size; i++) {
-		pItems[i] = copy.pItems[i];
+		pItems[i] = original.pItems[i];
+
 	}
 }
+
+MyVector& MyVector::operator=(const MyVector& original) {
+	if (this == &original) { return *this; }
+	m_size = original.m_size;
+
+	if (m_size <= 0) {
+		pItems = nullptr;
+	}
+
+	pItems = new double[m_size];
+	for (int i = 0; i < m_size; i++) {
+		pItems[i] = original.pItems[i];
+		return *this;
+	}
+}
+
+//void MyVector::set(const MyVector& original) {
+//	m_size = original.m_size;
+//
+//	if (m_size <= 0) {
+//		pItems = nullptr;
+//	}
+//
+//	pItems = new double[m_size];
+//	for (int i = 0; i < m_size; i++) {
+//		pItems[i] = original.pItems[i];
+//	}
+//}
 
 
 std::ostream& operator<<(std::ostream& out, const MyVector& v) {
