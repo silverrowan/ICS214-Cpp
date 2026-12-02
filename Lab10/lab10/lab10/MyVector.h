@@ -22,7 +22,7 @@ public:
 
 	void set(const int index, const double value);
 
-	MyVector(const std::initializer_list<double*>& list);
+	MyVector(const std::initializer_list<double>& list);
 
 };
 

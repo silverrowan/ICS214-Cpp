@@ -35,6 +35,14 @@ void MyVector::set(const int index, const double value) {
 	pItems[index] = value;
 }
 
+MyVector::MyVector(const std::initializer_list<double>& list) : MyVector(static_cast<int>(list.size())) {
+	int count = 0;
+	for (auto& element : list) {
+		pItems[count] = element;
+		++count;
+	}
+}
+
 std::ostream& operator<<(std::ostream& out, const MyVector& v) {
 	out << "[";
 	if (v.size() > 0) {
