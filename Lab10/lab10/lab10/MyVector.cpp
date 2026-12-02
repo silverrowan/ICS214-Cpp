@@ -43,6 +43,21 @@ MyVector::MyVector(const std::initializer_list<double>& list) : MyVector(static_
 	}
 }
 
+MyVector::MyVector(const MyVector& copy) {
+
+	m_size = copy.m_size;
+
+	if (m_size <= 0) {
+		pItems = nullptr;
+	}
+
+	pItems = new double[m_size];
+	for (int i = 0; i < m_size; i++) {
+		pItems[i] = copy.pItems[i];
+	}
+}
+
+
 std::ostream& operator<<(std::ostream& out, const MyVector& v) {
 	out << "[";
 	if (v.size() > 0) {

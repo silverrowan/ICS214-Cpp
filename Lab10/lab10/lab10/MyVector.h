@@ -24,19 +24,7 @@ public:
 
 	MyVector(const std::initializer_list<double>& list);
 
-	MyVector(const MyVector& copy) {
-
-		m_size = copy.m_size;
-
-		if (m_size <= 0) {
-			pItems = nullptr;
-		}
-
-		pItems = new double[ m_size ];
-		for (int i = 0; i < m_size; i++) {
-			pItems[i] = copy.pItems[i];
-		}
-	}
+	MyVector(const MyVector& copy);
 
 };
 
