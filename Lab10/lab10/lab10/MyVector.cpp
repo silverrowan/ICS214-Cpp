@@ -32,14 +32,13 @@ double MyVector::get(int index) const {
 void MyVector::set(const int index, const double value) {
 	if (index < 0 || index >= size()) {
 		std::stringstream message{};
-		message << "MyVector.get(): index " << index << " is out of range [0, " << size() - 1 << "]";
+		message << "MyVector.set(): index " << index << " is out of range [0, " << size() - 1 << "]";
 		throw  std::out_of_range(message.str());
 	}
 	pItems[index] = value;
 }
 
-
-//===============================================OPERATOR OVERLOADS======================================================
+//===============================================INITIALIZATION OVERLOADS======================================================
 MyVector::MyVector(const std::initializer_list<double>& list) : MyVector(static_cast<int>(list.size())) {
 	int count = 0;
 	for (auto& element : list) {
@@ -59,6 +58,7 @@ MyVector::MyVector(const MyVector& original) {
 	}
 }
 
+//===============================================OPERATOR OVERLOADS======================================================
 MyVector& MyVector::operator=(const MyVector& original) {
 	if (this == &original) { return *this; }
 	//if (original.size() < 0) { throw std::length_error("Size cannot be negative"); }
@@ -76,6 +76,25 @@ MyVector& MyVector::operator=(const MyVector& original) {
 		}
 	}
 	return *this;
+}
+
+double& MyVector::operator[](const int index) { 
+	if (index < 0) { throw std::out_of_range("Size cannot be negative"); }
+	if (index >= size()) {
+		std::stringstream message{};
+		message << "MyVector.get(): index " << index << " is out of range [0, " << size() - 1 << "]";
+		throw  std::out_of_range(message.str());
+	}
+	return pItems[index]; 
+}
+const double& MyVector::operator[](const int index) const { 
+	if (index < 0) { throw std::out_of_range("Size cannot be negative"); }
+	if (index > size()) {
+		std::stringstream message{};
+		message << "MyVector.get(): index " << index << " is out of range [0, " << size() - 1 << "]";
+		throw  std::out_of_range(message.str());
+	}
+	return pItems[index]; 
 }
 
 std::ostream& operator<<(std::ostream& out, const MyVector& v) {

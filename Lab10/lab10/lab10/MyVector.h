@@ -50,25 +50,40 @@ public:
 	/// <param name="value">double, value of item</param>
 	void set(const int index, const double value);
 
-	//===============================================OPERATOR OVERLOADS======================================================
+	//===============================================INITIALIZATION OVERLOADS======================================================
 	/// <summary>
 	/// Initialization list operator overload
 	/// </summary>
-	/// <param name="list"></param>
+	/// <param name="list">the initialization list ( in {} )</param>
 	MyVector(const std::initializer_list<double>& list);
 
 	/// <summary>
 	/// Copy constructor overload
 	/// </summary>
-	/// <param name="copy"></param>
+	/// <param name="original">the object being copied</param>
 	MyVector(const MyVector& original);
 
+	//===============================================OPERATOR OVERLOADS======================================================
 	/// <summary>
 	/// Assignment operator overload
 	/// </summary>
-	/// <param name="original"></param>
-	/// <returns></returns>
+	/// <param name="original">the object being copied</param>
+	/// <returns>Reference to new object</returns>
 	MyVector& operator=(const MyVector& original);
+
+	/// <summary>
+	/// subscript operator overload - non constant version
+	/// </summary>
+	/// <param name="index">integer, position of item to retrieve</param>
+	/// <returns double>contents of vector at index</returns>
+	double& operator[](const int index);
+
+	/// <summary>
+	/// subscript operator overload - constant version
+	/// </summary>
+	/// <param name="index">integer, position of item to retrieve</param>
+	/// <returns double>contents of vector at index</returns>
+	const double& operator[](const int index) const;
 
 	//void set(const MyVector& original);
 };
@@ -76,7 +91,7 @@ public:
 /// <summary>
 /// Insertion operator overload
 /// </summary>
-/// <param name="out"></param>
-/// <param name="v"></param>
-/// <returns></returns>
+/// <param name="out">std::cout contents before << </param>
+/// <param name="v">item to add to std::cout output </param>
+/// <returns> new std::cout </returns>
 std::ostream& operator<<(std::ostream& out, const MyVector& v);

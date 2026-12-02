@@ -39,6 +39,16 @@ int main() {
 
 		//MyVector v = 10;
 
+		MyVector v{ 1.1,1.2 };
+		std::cout << v[0] << '\n';
+		v[0] = 9.9;
+		std::cout << v[0] << '\n';
+
+		const MyVector constVec{ 3.3, 4.4 };
+		std::cout << constVec[0];
+
+		//constVec[0] = 5.5;
+
 	}
 	catch (std::exception& ex) {
 		std::cout << "exception: " << ex.what() << "\n";
