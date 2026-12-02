@@ -48,7 +48,7 @@ public:
 	/// </summary>
 	/// <param name="index">integer, position of item</param>
 	/// <param name="value">double, value of item</param>
-	void set(const int index, const double value);
+	void set(int index, double value);
 
 	//===============================================INITIALIZATION OVERLOADS======================================================
 	/// <summary>
@@ -76,14 +76,14 @@ public:
 	/// </summary>
 	/// <param name="index">integer, position of item to retrieve</param>
 	/// <returns double>contents of vector at index</returns>
-	double& operator[](const int index);
+	double& operator[](int index);
 
 	/// <summary>
 	/// subscript operator overload - constant version
 	/// </summary>
 	/// <param name="index">integer, position of item to retrieve</param>
 	/// <returns double>contents of vector at index</returns>
-	const double& operator[](const int index) const;
+	const double& operator[](int index) const;
 
 	//void set(const MyVector& original);
 };
