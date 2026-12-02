@@ -1,11 +1,11 @@
-//#include "TestSuite.h"
+#include "TestSuite.h"
 #include "DebugNewOp.h"
 #include "MyVector.h"
 #include <iostream>
 
 
 int main() {
-	// TestSuite::runTestSuite();
+	 TestSuite::runTestSuite();
 	// new int{ 5 }; //create a memory leak
 	_CrtMemDumpAllObjectsSince(NULL);
 
@@ -23,20 +23,22 @@ int main() {
 		//std::cout << test1.get(5) << "\n";
 
 		MyVector test4 = MyVector(5);
-		std::cout << test4;
+		std::cout << "test init as empty 5 length: " << test4 << "\n";
 
 		MyVector test5{ 1.2,2.0,3.0 };
-		std::cout << test5;
+		std::cout << "init list: " << test5 << "\n";
 
 		MyVector xyz = test5;
 		MyVector abc(test1);
 		MyVector def{ test4 };
 		test4.set(2, 5000.9);
-		std::cout << xyz << "\n" << abc << "\n" << def << "\n";
+		std::cout << "sizes of (pre)copies: " << test5.size() << "\n" << test1.size() << "\n" << test4.size() << "\n";
+		std::cout << "various copies: " << test5 << "\n" << test1 << "\n" << test4 << "\n";
+		std::cout << "various copies: " << xyz << "\n" << abc << "\n" << def << "\n";
+		std::cout << "various copies' lengths: " << xyz.size() << "\n" << abc.size() << "\n" << def.size() << "\n";
 
-		//MyVector v1{ 1.5, 2.5 };
-		//MyVector v2{};
-		//v2 = v1;
+		//MyVector v = 10;
+
 	}
 	catch (std::exception& ex) {
 		std::cout << "exception: " << ex.what() << "\n";

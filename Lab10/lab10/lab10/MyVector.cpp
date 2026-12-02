@@ -1,5 +1,7 @@
 #include "MyVector.h"
 
+
+//===============================================CONSTRUCTOR AND DESCTRUCTORS======================================================
 MyVector::MyVector(const int size) {
 	if (size < 0) { throw std::length_error("Size cannot be negative"); }
 	if (size == 0) { pItems = nullptr; }
@@ -17,6 +19,7 @@ MyVector::~MyVector() {
 	pItems = nullptr;
 };
 
+//===============================================GETTERS AND SETTERS======================================================
 double MyVector::get(int index) const {
 	if (index < 0 || index >= size()) {
 		std::stringstream message{};
@@ -35,6 +38,8 @@ void MyVector::set(const int index, const double value) {
 	pItems[index] = value;
 }
 
+
+//===============================================OPERATOR OVERLOADS======================================================
 MyVector::MyVector(const std::initializer_list<double>& list) : MyVector(static_cast<int>(list.size())) {
 	int count = 0;
 	for (auto& element : list) {
@@ -44,47 +49,34 @@ MyVector::MyVector(const std::initializer_list<double>& list) : MyVector(static_
 }
 
 MyVector::MyVector(const MyVector& original) {
-	m_size = original.m_size;
-
-	if (m_size <= 0) {
-		pItems = nullptr;
-	}
+	m_size = original.size();
 
 	pItems = new double[m_size];
-	for (int i = 0; i < m_size; i++) {
-		pItems[i] = original.pItems[i];
-
+	if (pItems) {
+		for (int i = 0; i < size(); i++) {
+			pItems[i] = original.pItems[i];
+		}
 	}
 }
 
 MyVector& MyVector::operator=(const MyVector& original) {
 	if (this == &original) { return *this; }
-	m_size = original.m_size;
+	//if (original.size() < 0) { throw std::length_error("Size cannot be negative"); }
 
-	if (m_size <= 0) {
-		pItems = nullptr;
-	}
+	m_size = original.size();
 
-	pItems = new double[m_size];
-	for (int i = 0; i < m_size; i++) {
-		pItems[i] = original.pItems[i];
-		return *this;
+	delete[] pItems;
+	pItems = nullptr;
+
+	if (m_size > 0) {
+		pItems = new double[m_size];
+
+		for (int i = 0; i < m_size; i++) {
+			pItems[i] = original.pItems[i];
+		}
 	}
+	return *this;
 }
-
-//void MyVector::set(const MyVector& original) {
-//	m_size = original.m_size;
-//
-//	if (m_size <= 0) {
-//		pItems = nullptr;
-//	}
-//
-//	pItems = new double[m_size];
-//	for (int i = 0; i < m_size; i++) {
-//		pItems[i] = original.pItems[i];
-//	}
-//}
-
 
 std::ostream& operator<<(std::ostream& out, const MyVector& v) {
 	out << "[";

@@ -10,8 +10,8 @@
 
 // Uncomment each of these once you have finished the stage.  
 // This will enable automated testing to try to help catch any problems.
-#define STAGE_1_COMPLETE
-//#define STAGE_2_COMPLETE
+//#define STAGE_1_COMPLETE
+#define STAGE_2_COMPLETE
 //#define STAGE_3_COMPLETE
 //#define STAGE_4_COMPLETE
 
@@ -174,6 +174,7 @@ public:
 		MyVector v4{ 5, 6, 7 };
 		MyVector v5{ 1, 2 };
 		v5 = v4;
+
 		// ensure elements were copied
 		for (int i = 0; i < v4.size(); i++) {
 			assert(v5.get(i) == v4.get(i));

@@ -16,13 +16,13 @@ public:
 	/// <summary>
 	/// MyVector default constructor - initializes to a 0 size vector
 	/// </summary>
-	MyVector() : MyVector{ 0 } {}
+	explicit MyVector() : MyVector{ 0 } {}
 
 	/// <summary>
 	/// MyVector constructor, initializes an array(vector) of 0s to size given
 	/// </summary>
 	/// <param name="size">integer, number of items in vector</param>
-	MyVector(const int size );
+	explicit MyVector(const int size );
 
 	/// <summary>
 	/// Destructor
@@ -61,7 +61,7 @@ public:
 	/// Copy constructor overload
 	/// </summary>
 	/// <param name="copy"></param>
-	MyVector(const MyVector& copy);
+	MyVector(const MyVector& original);
 
 	/// <summary>
 	/// Assignment operator overload
