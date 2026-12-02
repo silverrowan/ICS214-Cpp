@@ -19,7 +19,7 @@ int main()
     try {
         sf::RenderWindow window(sf::VideoMode({ 750, 750 }), " Chess Demo");
         window.setFramerateLimit(144);
-
+        
         ChessGame game;
 
         // TODO: comment these in once derived classes are concrete.

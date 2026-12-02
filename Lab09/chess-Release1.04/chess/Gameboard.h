@@ -48,9 +48,11 @@ public:
     // destructor
     ~Gameboard();
 
+    /// <summary>
     // Impliment interface ISerializable toString()
     // Represent gamboard as a string
-
+    /// </summary>
+    /// <returns></returns>
     std::string toString() const {
         std::stringstream boardStr{};
 
@@ -112,11 +114,9 @@ public:
 
     // return true if there is a blocker at the given square location (false otherwise).
     bool containsBlockerAt(const Point& squareLoc) const;
-    // TODO:
     
     // return true if there is a chess piece at the given loc with the specified color. (false otherwise)
     bool containsChessPieceOfColorAt(const Point& squareLoc, ChessPiece::Color color) const;
-    // TODO:
      
     // This is a helper method that can be used to find valid moves from a starting point and heading 
     // in a certain direction.  If you wanted to attempt implmenting Rook/Queen/Bishop, you could make

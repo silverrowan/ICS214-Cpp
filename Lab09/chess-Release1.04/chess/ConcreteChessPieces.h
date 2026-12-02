@@ -13,21 +13,39 @@ class Gameboard;	// prevent circular references
 
 
 // Use these class definitions as a starting point for creating your concrete classes.
-
 class King : public ChessPiece {
+// Describes the functions neccessary for creating and destroying the King chess piece, 
+// as well as the neccessary implementation of the interface
+
 public:
+	//Constructor
 	King(Color col);
 
-	~King() {}
+	//Destructor
+	~King() { std::cout << "king deleted"; }
 
+
+	/// <summary>
+	/// get the vector of valid moves for the king chess piece
+	/// </summary>
+	/// <returns>std::vector<Point>, valid moves for this piece</returns>
 	const std::vector<Point> getValidMoves() const override;
 };
 
 class Knight : public ChessPiece {
+// Describes the functions neccessary for creating and destroying the King chess piece, 
+// as well as the neccessary implementation of the interface
+
 public:
+	//Constructor
 	Knight(Color col);
 
+	//Destructor
 	~Knight() {}
 
+	/// <summary>
+	/// get the vector of valid moves for the knight chess piece
+	/// </summary>
+	/// <returns>std::vector<Point>, valid moves for this piece</returns>
 	const std::vector<Point> getValidMoves() const override;
 };

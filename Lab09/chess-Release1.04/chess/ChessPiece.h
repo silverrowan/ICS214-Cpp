@@ -21,7 +21,7 @@ protected:
 
 public:
 	// constructor
-	ChessPiece( const std::string& name, const Color col, const std::string& symbol );
+	ChessPiece( const std::string& name, const Color col, const std::string&5 symbol );
 	virtual ~ChessPiece() {}
 
 	// get the color (of the chess piece)

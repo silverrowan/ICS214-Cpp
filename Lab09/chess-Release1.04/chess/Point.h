@@ -44,8 +44,10 @@ public:
 		return x == other.x && y == other.y;
 	}
 
-
+	// implicitly convert our Poiint class to sf::Vector2i
 	operator sf::Vector2i() const;
+
+	// implicitly convert our Poiint class to sf::Vector2i
 	operator sf::Vector2f() const;
 };
 
