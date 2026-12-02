@@ -1,1 +1,48 @@
 #include "MyVector.h"
+
+MyVector::MyVector(const int size = 0) {
+	if (size < 0) { throw std::length_error("Size cannot be negative"); }
+	if (size == 0) { pItems = nullptr; }
+	else {
+		pItems = new double[size];
+		for (int i = 0; i < size; i++) {
+			pItems[i] = 0;
+		}
+		m_size = size;
+	}
+};
+
+MyVector::~MyVector() {
+	delete[] pItems;
+	pItems = nullptr;
+};
+
+double MyVector::get(int index) const {
+	if (index < 0 || index >= size()) {
+		std::stringstream message{};
+		message << "MyVector.get(): index " << index << " is out of range [0, " << size() - 1 << "]";
+		throw  std::out_of_range(message.str());
+	}
+	return pItems[index];
+}
+
+void MyVector::set(const int index, const double value) {
+	if (index < 0 || index >= size()) {
+		std::stringstream message{};
+		message << "MyVector.get(): index " << index << " is out of range [0, " << size() - 1 << "]";
+		throw  std::out_of_range(message.str());
+	}
+	pItems[index] = value;
+}
+
+std::ostream& operator<<(std::ostream& out, const MyVector& v) {
+	out << "[";
+	if (v.size() > 0) {
+		out << v.get(0);
+		for (int i = 1; i < v.size(); i++) {
+			out << "," << v.get(i);
+		}
+	}
+	out << "]";
+	return out;
+}

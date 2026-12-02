@@ -20,6 +20,8 @@ int main() {
 	//test1.set(5, 55.3);
 	//std::cout << test1.get(5) << "\n";
 
+	MyVector test4 = MyVector(5);
+	std::cout << test4;
 
 	return 0;
 }
